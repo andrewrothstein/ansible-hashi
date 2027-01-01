@@ -6,6 +6,10 @@ hashi_app_tmp_zip: '{{ hashi_tmp_dir | default("/tmp") }}/{{ hashi_app_install_z
 hashi_app_install_url: '{{ hashi_mirror }}/{{ hashi_app.name }}/{{ hashi_app_eff_ver }}/{{ hashi_app_install_zip }}'
 hashi_app_install_checksums_url: '{{ hashi_mirror }}/{{ hashi_app.name }}/{{ hashi_app_eff_ver }}/{{ hashi_app.name }}_{{ hashi_app_eff_ver }}_SHA256SUMS'
 
+# a checksum pinned by the caller, or else the one HashiCorp's site lists at install time
+hashi_app_pinned_checksum: '{{ ((hashi_app.checksums | default({}, true))[hashi_app_eff_ver] | default({}))[hashi_app_install_platform] | default("") }}'
+hashi_app_install_checksum: '{{ hashi_app_pinned_checksum | default("sha256:" ~ hashi_app_install_checksums_url, true) }}'
+
 hashi_app_install_dir: '{{ hashi_app_parent_install_dir }}/{{ hashi_app.name }}_{{ hashi_app_eff_ver }}'
 hashi_app_install_exe: '{{ hashi_app_install_dir }}/{{ hashi_app.name }}'
 hashi_app_install_links:

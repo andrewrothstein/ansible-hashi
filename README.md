@@ -37,6 +37,14 @@ Role Variables
 
 See [defaults/main.yml](defaults/main.yml)
 
+An app can carry pinned checksums, which are then used in place of the ones HashiCorp's site lists at install time. `dl-checksum.sh` prints them in the right format, after checking HashiCorp's signature on them:
+
+```sh
+./dl-checksum.sh vault 2.2.3 2.2.3+ent
+```
+
+Set `hashi_require_pinned_checksums: true` to refuse any app without one.
+
 Dependencies
 ------------
 

@@ -1,0 +1,19 @@
+---
+- name: Installing an app that must be refused
+  block:
+    - name: Installing andrewrothstein.hashi
+      ansible.builtin.include_role:
+        name: '{{ playbook_dir }}'
+      vars:
+        hashi_require_pinned_checksums: true
+        hashi_apps: ['{{ hashi_bad.app }}']
+    - name: Noting that it was installed
+      ansible.builtin.set_fact:
+        hashi_bad_installed: true
+  rescue:
+    - name: Checking why it was refused
+      ansible.builtin.assert:
+        that: hashi_bad.expect in ansible_failed_result.msg
+- name: Checking that it was refused
+  ansible.builtin.assert:
+    that: hashi_bad_installed is not defined
