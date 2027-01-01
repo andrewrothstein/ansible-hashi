@@ -12,3 +12,13 @@ hashi_installer: zip
 hashi_app_parent_install_dir: /usr/local
 
 hashi_elevate: true
+
+# Each entry in hashi_apps can carry its own checksums, as printed by dl-checksum.sh:
+#   - name: vault
+#     ver: 2.2.3
+#     checksums:
+#       '2.2.3':
+#         linux_amd64: sha256:...
+# Without one, the checksum is fetched from hashi_mirror at install time, next to the
+# file it is meant to check. Set this to true to refuse that.
+hashi_require_pinned_checksums: false
